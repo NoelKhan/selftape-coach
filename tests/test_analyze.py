@@ -70,6 +70,7 @@ def test_changed_line_and_held_beat():
     r = run(words)[0][2]
     assert "changed" in r.flags and "held-beat" in r.flags
     assert r.dropped == ["said"] and r.added == ["told", "me"]
+    assert r.said == "I needed to think about what you told me."
     assert r.inner_gap_after == "about" and round(r.inner_gap, 1) == 2.0
 
 

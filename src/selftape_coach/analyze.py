@@ -35,6 +35,7 @@ class LineResult:
     pause_before: Optional[float] = None
     inner_gap: Optional[float] = None
     inner_gap_after: Optional[str] = None
+    said: str = ""
     flags: List[str] = field(default_factory=list)
 
 
@@ -86,6 +87,7 @@ def _line_result(m: LineMatch, prev_end: Optional[float]) -> LineResult:
     r = LineResult(
         ln.index, ln.speaker, ln.text, ln.is_actor, round(m.match, 3), list(m.dropped), list(m.added), m.start, m.end
     )
+    r.said = " ".join(w.text for w in m.words)
     if m.start is not None:
         r.wpm = _wpm(m)
         if prev_end is not None:

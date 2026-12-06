@@ -20,6 +20,8 @@ def test_prompt_carries_numbers_and_flagged_lines():
     assert "Line 2" in p and "late-pickup" in p and "changed" in p
     assert "Line 3" in p and "missed" in p
     assert "You just assumed it." in p
+    assert 'you said: "I never said I was leaving."' in p
+    assert "exactly as written" in p
 
 
 def test_parse_bullets():

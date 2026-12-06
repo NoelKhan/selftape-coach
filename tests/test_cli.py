@@ -41,3 +41,18 @@ def test_unknown_role_exits_2(tmp_path, capsys):
 def test_missing_tape_exits_2(tmp_path, capsys):
     assert main([str(tmp_path / "nope.mov"), SCENE, "--role", "MAYA"]) == 2
     assert "not found" in capsys.readouterr().err
+
+
+def test_saved_synthetic_transcript_flags_planted_problems(tmp_path):
+    """Whisper base output for scripts/make-synthetic-tape.sh, saved, so this runs without Whisper."""
+    tape = tmp_path / "tape.mp4"
+    tape.write_bytes(b"x")
+    words = str(Path(__file__).parent / "fixtures" / "synthetic-words.json")
+    assert (
+        main([str(tape), SCENE, "--role", "MAYA", "--transcript", words, "--no-llm", "--out", str(tmp_path / "r")]) == 0
+    )
+    data = json.loads((tmp_path / "r" / "report.json").read_text())
+    flags = {ln["index"] + 1: ln["flags"] for ln in data["lines"]}
+    assert flags[4] == ["changed"] and flags[5] == ["skipped-cue"] and flags[6] == ["rushed"]
+    assert flags[8] == ["late-pickup"] and flags[10] == ["missed"]
+    assert data["summary"]["accuracy"] == 0.837

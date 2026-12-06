@@ -20,7 +20,8 @@ Write 3 to 5 notes. Each note:
 - starts with "- " and names the line it is about ("Line 4: ...")
 - says what happened and one concrete thing to try on the next take
 - is under 35 words, plain and direct, with no praise or filler.
-Put the most important note first: missed or changed lines matter most, then cue pickups,
+For a missed or changed line, quote the page text (never what was said) and tell them to say
+it exactly as written on the page; never suggest rewriting the script. Put the most important note first: missed or changed lines matter most, then cue pickups,
 then pace. Do not invent problems that are not in the findings.
 """
 
@@ -30,10 +31,8 @@ def _fmt_line(r: LineResult) -> str:
     bits = []
     if r.flags:
         bits.append(", ".join(r.flags))
-    if r.dropped and r.is_actor:
-        bits.append("dropped: " + " ".join(r.dropped))
-    if r.added and r.is_actor:
-        bits.append("added: " + " ".join(r.added))
+    if r.is_actor and (r.dropped or r.added) and r.said:
+        bits.append('you said: "%s"' % r.said)
     if r.wpm is not None and r.is_actor:
         bits.append("%d wpm" % r.wpm)
     if r.pause_before is not None and r.pause_before > 0.5:
@@ -41,7 +40,7 @@ def _fmt_line(r: LineResult) -> str:
     if "held-beat" in r.flags:
         bits.append("held %.1fs after '%s'" % (r.inner_gap, r.inner_gap_after))
     tail = "  [" + "; ".join(bits) + "]" if bits else ""
-    return "Line %d (%s): %s%s" % (r.index + 1, who, r.text, tail)
+    return 'Line %d (%s) page: "%s"%s' % (r.index + 1, who, r.text, tail)
 
 
 def build_prompt(results: List[LineResult], summary: Summary) -> str:
