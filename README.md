@@ -90,3 +90,11 @@ ci/run.sh          # + e2e (synthetic tape through Whisper tiny) + live (mistral
 aren't there. `scripts/ci/check-project.sh selftape-coach` runs `ci/run.sh --fast`.
 The cloud workflow (`.github/workflows/selftape-coach-ci.yml`) is manual only:
 `scripts/cloud-ci.sh` dispatches the fast stages after a prompt.
+
+## Contributing
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the local checks and good first areas, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). This project is developed in the maintainer's Self-made monorepo and published here; references to `scripts/ci/` or root `.github/workflows/` point to that monorepo.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
